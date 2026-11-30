@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, aeo, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -154,6 +154,10 @@ Yes. WooCommerce product schema is an optional layer that activates only when Wo
 
 == Changelog ==
 
+= 1.1.1 =
+* Fix: the admin app no longer ships its own copy of React. It now uses the React that WordPress loads, so it keeps working when WordPress moves to React 19. On WordPress 6.5, which has no `react-jsx-runtime` script, it falls back to `createElement`.
+* Tested with WordPress 7.2.
+
 = 1.1.0 =
 * New: site verification for Google Search Console, Bing Webmaster Tools, Yandex Webmaster and Pinterest, under Settings > Indexing. Paste either the code or the whole `<meta>` tag a console gives you; only the code is stored. The tags are printed on the front page, which is where each console looks for them, and an empty field prints nothing.
 * New: the warning about another active SEO plugin now says when that plugin will override a noindex. Rank Math and All in One SEO remove the `wp_robots` filter and print their own robots tag, so a post marked noindex here can still be indexed while they are active; SEOPress prints a second robots tag that disagrees with this one. If you dismissed the warning before, it comes back once so you can read the new part.
@@ -249,6 +253,9 @@ Yes. WooCommerce product schema is an optional layer that activates only when Wo
 * Initial release: **Answer-Engine Readiness Score** (per-post 0–100 grade + actionable checklist in the block editor), title/meta templating, Open Graph & Twitter, canonical & robots, XML/HTML sitemaps, robots.txt, IndexNow, llms.txt, Agent Readiness Markdown export, JSON-LD schema (Article/WebPage/WebSite/Organization/FAQ), one-click migration from Yoast and Rank Math, optional WooCommerce Product schema, and a React admin app.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Loads React from WordPress instead of bundling it, and marks the plugin tested with WordPress 7.2.
 
 = 1.1.0 =
 Adds site verification codes for Google, Bing, Yandex and Pinterest, and warns when another SEO plugin would override a noindex set here.
